@@ -5,8 +5,11 @@ import { generateToken } from "../security/jwtHelper.js";
 // ── REGISTER ──────────────────────────────────────────
 export const register = async (req, res) => {
   try {
-    // ✅ role pani destructure gariyo
+    console.log("📥 REGISTER BODY:", req.body);          // ← k aayo frontend bata?
+
     const { firstName, lastName, email, phone, address, dob, password, role } = req.body;
+
+    console.log("🎭 ROLE RECEIVED:", role);               // ← role ko value ke ho?
 
     const birthDate = new Date(dob);
     const age = Math.floor((Date.now() - birthDate) / (365.25 * 24 * 60 * 60 * 1000));
@@ -21,11 +24,16 @@ export const register = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // ✅ role pani save huncha
     const user = await Auth.create({
       firstName, lastName, email, phone, address, dob,
       password: hashedPassword,
       role: role || "user",
+    });
+
+    console.log("✅ USER CREATED IN DB:", {              // ← DB ma k save bhayo?
+      id   : user.id,
+      email: user.email,
+      role : user.role,
     });
 
     const token = generateToken({ id: user.id, email: user.email, role: user.role });
@@ -38,11 +46,12 @@ export const register = async (req, res) => {
         firstName: user.firstName,
         lastName : user.lastName,
         email    : user.email,
-        role     : user.role,  // ✅ sahi role return
+        role     : user.role,
       },
     });
   } catch (err) {
-    console.error("Register error:", err);
+    console.error("❌ REGISTER ERROR MESSAGE:", err.message);
+    console.error("❌ REGISTER FULL ERROR:", err);
     res.status(500).json({ message: "Server error during registration" });
   }
 };
@@ -50,6 +59,8 @@ export const register = async (req, res) => {
 // ── LOGIN ─────────────────────────────────────────────
 export const login = async (req, res) => {
   try {
+    console.log("📥 LOGIN BODY:", req.body);              // ← login ma k aayo?
+
     const { email, password } = req.body;
 
     const user = await Auth.findOne({ where: { email } });
@@ -62,6 +73,12 @@ export const login = async (req, res) => {
       return res.status(401).json({ message: "Invalid email or password." });
     }
 
+    console.log("🎭 USER FROM DB:", {                    // ← DB bata role k aayo?
+      id   : user.id,
+      email: user.email,
+      role : user.role,
+    });
+
     const token = generateToken({ id: user.id, email: user.email, role: user.role });
 
     res.status(200).json({
@@ -72,11 +89,12 @@ export const login = async (req, res) => {
         firstName: user.firstName,
         lastName : user.lastName,
         email    : user.email,
-        role     : user.role,  // ✅ sahi role return
+        role     : user.role,
       },
     });
   } catch (err) {
-    console.error("Login error:", err);
+    console.error("❌ LOGIN ERROR MESSAGE:", err.message);
+    console.error("❌ LOGIN FULL ERROR:", err);
     res.status(500).json({ message: "Server error during login" });
   }
 };

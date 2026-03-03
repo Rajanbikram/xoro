@@ -49,10 +49,9 @@ input,select,textarea{font-family:inherit;color:inherit}
 
 /* Main wrap */
 .main-wrap{flex:1;margin-left:256px;display:flex;flex-direction:column;min-height:100vh}
-main#main-content{flex:1;padding:24px}
 
 /* Header */
-.header{height:64px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20;flex-shrink:0}
+.header{height:64px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;width:100%}
 .search-bar{display:flex;align-items:center;gap:8px;background:var(--muted);border-radius:var(--radius);padding:8px 12px;width:320px}
 .search-bar input{background:transparent;border:none;outline:none;font-size:0.875rem;width:100%;color:var(--fg)}
 .search-bar input::placeholder{color:var(--muted-fg)}
@@ -73,11 +72,14 @@ main#main-content{flex:1;padding:24px}
 .notif-item p:first-child{font-size:0.875rem}
 .notif-item p:last-child{font-size:0.75rem;color:var(--muted-fg);margin-top:4px}
 
+/* Main content */
+main#main-content{flex:1;padding:24px}
+
 /* Page */
-.page{animation:fadeUp 0.35s ease}
+.page{animation:fadeUp 0.35s ease;display:flex;flex-direction:column;gap:0}
 .page-title{font-size:1.5rem;font-weight:700}
 .page-subtitle{color:var(--muted-fg);margin-top:4px}
-.page-header{display:flex;align-items:center;justify-content:space-between}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 
 /* Cards */
 .card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);transition:all 0.3s ease}
@@ -250,7 +252,27 @@ main#main-content{flex:1;padding:24px}
 .order-item{display:flex;align-items:center;justify-content:space-between;font-size:0.875rem;margin-bottom:8px}
 .order-item-price{font-weight:500}
 .order-actions{display:flex;gap:8px;margin-top:16px}
-.addresses-list{margin-top:24px}
+
+/* Addresses */
+.addresses-list{display:flex;flex-direction:column;gap:12px;margin-top:0}
+.addr-card{padding:16px;display:flex;align-items:flex-start;gap:12px}
+.addr-card.default{border-color:var(--primary)}
+.addr-icon{width:40px;height:40px;border-radius:var(--radius);background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.addr-label{font-weight:600;font-size:0.875rem;display:flex;align-items:center;gap:8px}
+.addr-default-badge{font-size:0.625rem;background:hsl(36,90%,58%,0.25);color:var(--primary);padding:2px 8px;border-radius:99px;font-weight:500}
+.addr-text{font-size:0.875rem;color:var(--muted-fg);margin-top:2px}
+.addr-actions{display:flex;gap:8px;margin-top:8px}
+.addr-actions button{font-size:0.75rem;font-weight:500;cursor:pointer;background:none;border:none}
+.addr-actions .set-default{color:var(--primary)}
+.addr-actions .remove{color:var(--destructive)}
+
+/* Add Address Form */
+.add-form{padding:16px;margin-top:0;margin-bottom:16px}
+.add-form input{width:100%;background:var(--muted);border-radius:var(--radius);padding:8px 12px;font-size:0.875rem;border:none;outline:none;margin-bottom:12px;color:var(--fg)}
+.add-form input::placeholder{color:var(--muted-fg)}
+.add-form input:focus{box-shadow:0 0 0 2px hsl(36,90%,58%,0.4)}
+.add-form .form-actions{display:flex;gap:8px}
+.btn-primary.btn-addr{padding:8px 16px;font-size:0.875rem}
 
 /* Profile */
 .profile-card{padding:24px;max-width:640px}
@@ -268,22 +290,9 @@ main#main-content{flex:1;padding:24px}
 .field-input:focus{box-shadow:0 0 0 2px hsl(36,90%,58%,0.4)}
 .btn-save-profile{margin-top:16px;padding:10px 24px}
 
-/* Address */
-.addr-card{padding:16px;display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
-.addr-card.default{border-color:var(--primary)}
-.addr-icon{width:40px;height:40px;border-radius:var(--radius);background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.addr-label{font-weight:600;font-size:0.875rem;display:flex;align-items:center;gap:8px}
-.addr-default-badge{font-size:0.625rem;background:hsl(36,90%,58%,0.25);color:var(--primary);padding:2px 8px;border-radius:99px;font-weight:500}
-.addr-text{font-size:0.875rem;color:var(--muted-fg);margin-top:2px}
-.addr-actions{display:flex;gap:8px;margin-top:8px}
-.addr-actions button{font-size:0.75rem;font-weight:500;cursor:pointer;background:none;border:none}
-.addr-actions .set-default{color:var(--primary)}
-.addr-actions .remove{color:var(--destructive)}
-.add-form{padding:16px;margin-top:12px}
-.add-form input{width:100%;background:var(--muted);border-radius:var(--radius);padding:8px 12px;font-size:0.875rem;border:none;outline:none;margin-bottom:12px;color:var(--fg)}
-.add-form input:focus{box-shadow:0 0 0 2px hsl(36,90%,58%,0.4)}
-.add-form .form-actions{display:flex;gap:8px}
-.btn-primary.btn-addr{padding:8px 16px;font-size:0.875rem}
+/* Auth pages */
+.server-success{background:hsl(142,60%,55%,0.15);color:var(--success);border:1px solid hsl(142,60%,55%,0.3);border-radius:var(--radius);padding:10px 14px;font-size:0.875rem;margin-bottom:12px}
+.server-error{background:hsl(0,72%,60%,0.15);color:var(--destructive);border:1px solid hsl(0,72%,60%,0.3);border-radius:var(--radius);padding:10px 14px;font-size:0.875rem;margin-bottom:12px}
 
 /* Animations */
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}

@@ -34,17 +34,38 @@ export default function Addresses() {
   }
 
   return (
-    <div className="page">
-      <div className="page-header">
-        <h1 className="page-title">My Addresses</h1>
-        <button className="btn-primary" onClick={() => setAddingAddress(true)}>+ Add New</button>
+    <div className="page" style={{ position: 'relative', minHeight: '100%' }}>
+
+      {/* HEADER */}
+      <div className="page-header" style={{ marginBottom: '24px' }}>
+        <div>
+          <h1 className="page-title">My Addresses</h1>
+          <p className="page-subtitle">Manage your delivery addresses</p>
+        </div>
+        {!addingAddress && (
+          <button className="btn-primary" onClick={() => setAddingAddress(true)}>
+            + Add New
+          </button>
+        )}
       </div>
 
+      {/* ADDRESS LIST */}
       <div className="addresses-list">
+        {addresses.length === 0 && (
+          <div className="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <h3>No addresses yet</h3>
+            <p>Add a delivery address to get started</p>
+          </div>
+        )}
+
         {addresses.map(a => (
           <div className={`card addr-card${a.is_default ? ' default' : ''}`} key={a.id}>
             <div className="addr-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                 <circle cx="12" cy="10" r="3"/>
               </svg>
@@ -66,10 +87,12 @@ export default function Addresses() {
         ))}
       </div>
 
+      {/* ADD FORM — addresses list ko TALA */}
       {addingAddress && (
-        <div className="card add-form">
+        <div className="card add-form" style={{ marginTop: '24px' }}>
+          <p style={{ fontWeight: 600, marginBottom: '12px', fontSize: '0.95rem' }}>New Address</p>
           <input
-            placeholder="Label (e.g., Home)"
+            placeholder="Label (e.g., Home, Office)"
             value={newLabel}
             onChange={e => setNewLabel(e.target.value)}
           />
@@ -79,11 +102,14 @@ export default function Addresses() {
             onChange={e => setNewAddr(e.target.value)}
           />
           <div className="form-actions">
-            <button className="btn-primary" onClick={saveAddr}>Save</button>
-            <button className="btn-outline" onClick={() => setAddingAddress(false)}>Cancel</button>
+            <button className="btn-primary" onClick={saveAddr}>Save Address</button>
+            <button className="btn-outline" onClick={() => { setAddingAddress(false); setNewLabel(''); setNewAddr(''); }}>
+              Cancel
+            </button>
           </div>
         </div>
       )}
+
     </div>
   );
 }
