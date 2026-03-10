@@ -34,7 +34,7 @@ export default function Login() {
     <div className="auth-page">
       {/* NAVBAR */}
       <nav className="navbar">
-        <Link to="/" className="navbar__logo">Liquor<span>Rush</span></Link>
+        <Link to="/" className="navbar__logo">Liquor<span>Ghar</span></Link>
         <ul className="navbar__links">
           <li><Link to="/">Home</Link></li>
           <li><a href="#">Products</a></li>
@@ -102,7 +102,7 @@ export default function Login() {
       </div>
 
       <footer className="footer">
-        <p>&copy; 2026 <span>LiquorRush</span>. All rights reserved. | Drink responsibly. Must be 21+ to order.</p>
+        <p>&copy; 2026 <span>LiquorGhar</span>. All rights reserved. | Drink responsibly. Must be 21+ to order.</p>
       </footer>
     </div>
   );

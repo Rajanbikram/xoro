@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import Auth from "../Model/authmodel.js";
+import { User as Auth } from "../Model/user/index.js";
 import { generateToken } from "../security/jwtHelper.js";
 
 // ── REGISTER ──────────────────────────────────────────

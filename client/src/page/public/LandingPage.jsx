@@ -23,7 +23,7 @@ export default function LandingPage() {
       {/* NAVBAR */}
       <nav className="navbar">
         <Link to="/" className="navbar__logo">
-          Liquor<span>Rush</span>
+          Liquor<span>Ghar</span>
         </Link>
         <ul className="navbar__links">
           <li><Link to="/">Home</Link></li>
@@ -75,7 +75,7 @@ export default function LandingPage() {
       {/* FOOTER */}
       <footer className="footer">
         <p>
-          &copy; 2026 <span>LiquorRush</span>. All rights reserved. | Drink responsibly. Must be 21+ to order.
+          &copy; 2026 <span>LiquorGhar</span>. All rights reserved. | Drink responsibly. Must be 21+ to order.
         </p>
       </footer>
 
