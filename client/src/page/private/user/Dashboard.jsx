@@ -21,6 +21,14 @@ export default function Dashboard({ addToCart }) {
   const [recentOrders, setRecentOrders] = useState([]);
   const [userName, setUserName]         = useState('User');
 
+  // Back button disable — logout nagari dashboard bata najaos
+  useEffect(() => {
+    window.history.pushState(null, "", window.location.href);
+    const handlePop = () => window.history.pushState(null, "", window.location.href);
+    window.addEventListener("popstate", handlePop);
+    return () => window.removeEventListener("popstate", handlePop);
+  }, []);
+
   useEffect(() => {
     authAPI.getMe().then(r => setUserName(r.data.name.split(' ')[0])).catch(() => {});
     orderAPI.getStats().then(r => setStats(r.data)).catch(() => {});

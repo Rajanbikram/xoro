@@ -27,8 +27,6 @@ export default function LandingPage() {
         </Link>
         <ul className="navbar__links">
           <li><Link to="/">Home</Link></li>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#delivery">Delivery Area</a></li>
           <li><Link to="/login">Login</Link></li>
         </ul>
         <Link to="/register" className="navbar__cta">Order Now →</Link>

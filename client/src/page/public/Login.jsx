@@ -18,13 +18,12 @@ export default function Login() {
   const onSubmit = async (data) => {
     const result = await login(data);
     if (result.success) {
-      // ── Role based redirect ──────────────────
       const role = result.user?.role;
       setTimeout(() => {
         if (role === "admin") {
-          navigate("/admin/dashboard");
+          navigate("/admin/dashboard", { replace: true });
         } else {
-          navigate("/user/dashboard");
+          navigate("/user/dashboard", { replace: true });
         }
       }, 800);
     }
@@ -37,9 +36,6 @@ export default function Login() {
         <Link to="/" className="navbar__logo">Liquor<span>Ghar</span></Link>
         <ul className="navbar__links">
           <li><Link to="/">Home</Link></li>
-          <li><a href="#">Products</a></li>
-          <li><a href="#">Delivery Area</a></li>
-          <li><Link to="/register">Register</Link></li>
           <li><Link to="/login" className="active">Login</Link></li>
         </ul>
         <Link to="/register" className="navbar__cta">Order Now →</Link>
@@ -48,6 +44,23 @@ export default function Login() {
       {/* CARD */}
       <div className="auth-wrapper">
         <div className="auth-card">
+
+          {/* ← Back button */}
+          <button
+            onClick={() => navigate("/")}
+            style={{
+              display: "inline-flex", alignItems: "center", gap: 6,
+              background: "none", border: "none",
+              color: "var(--text-muted)", fontSize: "0.85rem",
+              fontWeight: 500, cursor: "pointer", marginBottom: "1.2rem",
+              padding: 0,
+            }}
+            onMouseOver={(e) => e.currentTarget.style.color = "var(--primary)"}
+            onMouseOut={(e) => e.currentTarget.style.color = "var(--text-muted)"}
+          >
+            ← Back to Home
+          </button>
+
           <h2>Welcome Back</h2>
           <p className="auth-sub">Sign in to continue your 24/7 delivery service</p>
 

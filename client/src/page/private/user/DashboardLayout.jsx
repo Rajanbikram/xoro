@@ -25,9 +25,17 @@ export default function DashboardLayout({ cartCount = 0 }) {
   const location    = useLocation();
   const currentPage = NAV_ITEMS.find(n => location.pathname.startsWith(n.path))?.id || 'dashboard';
 
+  // Back button disable — logout nagari dashboard bata najaos
+  useEffect(() => {
+    window.history.pushState(null, "", window.location.href);
+    const handlePop = () => window.history.pushState(null, "", window.location.href);
+    window.addEventListener("popstate", handlePop);
+    return () => window.removeEventListener("popstate", handlePop);
+  }, []);
+
   function handleLogout() {
     localStorage.removeItem('token');
-    navigate('/login');
+    navigate('/login', { replace: true }); // replace:true — logout garesi back thichda dashboard naauxa
   }
 
   return (
@@ -63,7 +71,6 @@ export default function DashboardLayout({ cartCount = 0 }) {
           </button>
         </div>
       </aside>
-
       <div className="main-wrap">
         <main id="main-content">
           <Outlet />

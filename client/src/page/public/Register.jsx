@@ -21,9 +21,8 @@ export default function Register() {
     const { confirmPassword, terms, ...payload } = data;
     const result = await registerUser(payload);
     if (result.success) {
-      // ✅ Register paxi login page ma pathau
       setTimeout(() => {
-        navigate("/login");
+        navigate("/login", { replace: true });
       }, 1000);
     }
   };
@@ -31,14 +30,11 @@ export default function Register() {
   return (
     <div className="auth-page">
 
-      {/* NAVBAR */}
+      {/* NAVBAR — sirf Home ra Login */}
       <nav className="navbar">
         <Link to="/" className="navbar__logo">Liquor<span>Ghar</span></Link>
         <ul className="navbar__links">
           <li><Link to="/">Home</Link></li>
-          <li><a href="#">Products</a></li>
-          <li><a href="#">Delivery Area</a></li>
-          <li><Link to="/register" className="active">Register</Link></li>
           <li><Link to="/login">Login</Link></li>
         </ul>
         <Link to="/register" className="navbar__cta">Order Now →</Link>
@@ -47,6 +43,23 @@ export default function Register() {
       {/* CARD */}
       <div className="auth-wrapper">
         <div className="auth-card auth-card--wide">
+
+          {/* ← Back button */}
+          <button
+            onClick={() => navigate("/")}
+            style={{
+              display: "inline-flex", alignItems: "center", gap: 6,
+              background: "none", border: "none",
+              color: "var(--text-muted)", fontSize: "0.85rem",
+              fontWeight: 500, cursor: "pointer", marginBottom: "1.2rem",
+              padding: 0,
+            }}
+            onMouseOver={(e) => e.currentTarget.style.color = "var(--primary)"}
+            onMouseOut={(e) => e.currentTarget.style.color = "var(--text-muted)"}
+          >
+            ← Back to Home
+          </button>
+
           <h2>Create Account</h2>
           <p className="auth-sub">Create your account for 24/7 delivery service</p>
 
@@ -208,7 +221,6 @@ export default function Register() {
         </div>
       </div>
 
-      {/* FOOTER */}
       <footer className="footer">
         <p>&copy; 2026 <span>LiquorGhar</span>. All rights reserved. | Drink responsibly. Must be 21+ to order.</p>
       </footer>
